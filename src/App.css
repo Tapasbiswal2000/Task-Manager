@@ -1,0 +1,183 @@
+/* styles.css for Task Manager app
+   Paste into src/styles.css
+   - Add "body.dark" class to enable dark mode
+   - Small helper for centering images included
+*/
+
+/* ---------- Theme variables (light mode) ---------- */
+
+
+:root{
+  --bg: #f3f4f6;
+  --card-bg: #ffffff;
+  --primary: #2563eb;
+  --primary-contrast: #ffffff;
+  --success: #10b981;
+  --danger: #ef4444;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --radius: 10px;
+  --shadow: 0 8px 28px rgba(12,17,23,0.06);
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html,body,#root { height: 100%; }
+body{
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background .18s ease, color .18s ease;
+}
+
+/* ---------- Layout container ---------- */
+.container {
+  padding: 1.5rem;
+  max-width: 48rem; /* ~768px */
+  margin: 2rem auto;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(90deg, var(--primary), #1e40af);
+  color: var(--primary-contrast);
+  border-radius: calc(var(--radius) / 1.2);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.25rem;
+}
+.navbar .brand { font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; }
+.navbar a { color: inherit; text-decoration: none; font-weight:600; margin-left: .5rem; }
+.navbar .actions { display:flex; align-items:center; gap:.5rem; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  cursor: pointer;
+  border: none;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+  box-shadow: rgba(12,17,23,0.04) 0 6px 20px;
+}
+.btn:active { transform: translateY(0); }
+.btn:focus { outline: 2px solid rgba(37,99,235,0.16); outline-offset: 2px; }
+
+.btn-primary { background: var(--primary); color: var(--primary-contrast); }
+.btn-success { background: var(--success); color: white; }
+.btn-danger  { background: var(--danger); color: white; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+
+/* ---------- Headings ---------- */
+h1, h2 { margin: 0 0 0.6rem 0; }
+
+/* ---------- Task form ---------- */
+.task-form {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.input {
+  flex: 1;
+  padding: 0.62rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e6e9ee;
+  background: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+.input::placeholder { color: #9ca3af; }
+.input:focus {
+  box-shadow: 0 8px 28px rgba(37,99,235,0.10);
+  border-color: var(--primary);
+}
+
+/* ---------- Task list & item ---------- */
+.task-list { display:flex; flex-direction:column; gap: .5rem; }
+
+.task-card {
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .7rem;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+  border: 1px solid rgba(0,0,0,0.03);
+  transition: transform .10s ease, box-shadow .10s ease;
+}
+.task-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(12,17,23,0.06); }
+
+.task-card .title { font-weight: 600; font-size: 0.98rem; }
+.task-card .meta { display:flex; gap:.5rem; align-items:center; }
+
+/* Completed task */
+.completed { text-decoration: line-through; color: var(--muted); }
+
+/* Action group inside task */
+.task-card .actions { display:flex; gap:.5rem; }
+
+/* ---------- Empty state ---------- */
+.empty { text-align:center; color:var(--muted); padding:1.5rem 0; }
+
+/* ---------- Auth pages (login/register) ---------- */
+.auth-card {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  border-radius: 10px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+.form-row { display:flex; flex-direction:column; gap:.5rem; margin-bottom:.75rem; }
+.form-row input { padding:.6rem .7rem; border-radius:8px; border:1px solid #e6e9ee; }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: 1rem; text-align:center; color:var(--muted); font-size: .92rem; }
+
+/* ---------- Image centering helper ---------- */
+img { display:block; margin: 0 auto; max-width: 100%; height: auto; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .container { padding: 1rem; margin: 1rem; }
+  .navbar { padding: .5rem; }
+  .task-form { flex-direction: column; align-items: stretch; }
+  .btn { width: 100%; }
+  .task-card { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Dark mode (toggle by adding class "dark" to <body>) ---------- */
+body.dark{
+  --bg: #071024;
+  --card-bg: #0f1724;
+  --primary: #60a5fa; /* slightly lighter blue for contrast */
+  --primary-contrast: #04263b;
+  --success: #34d399;
+  --danger: #fb7185;
+  --text: #e6eef8;
+  --muted: #94a3b8;
+  --shadow: 0 8px 28px rgba(2,6,23,0.6);
+}
+
+/* small accessibility helpers */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
